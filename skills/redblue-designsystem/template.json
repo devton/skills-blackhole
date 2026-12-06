@@ -1,0 +1,12 @@
+{
+  "name": "redblue-designsystem",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "routing": "router-only",
+  "commands": [
+    { "name": "landing", "description": "Montar ou mudar uma landing neste visual", "skill": "workflows/landing/SKILL.md" },
+    { "name": "app", "description": "Montar ou mudar um app/painel (casca, telas, painel lateral, busca)", "skill": "workflows/app/SKILL.md" },
+    { "name": "component", "description": "Criar ou mudar uma peça do design system (src/ e referências)", "skill": "workflows/component/SKILL.md" },
+    { "name": "review", "description": "Conferir uma página contra as regras, com print", "skill": "workflows/review/SKILL.md" }
+  ]
+}

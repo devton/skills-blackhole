@@ -1,0 +1,42 @@
+/*
+ * Tokens e escopo do design system minimalista.
+ * Fonte da verdade dos valores. Explicação em skills/redblue-designsystem/reference/tokens.md.
+ * Uso: @import "tailwindcss"; @import "./mono.css"; e defina --a (acento) no <body> ou no .app.
+ */
+
+/* Página (landing): preto, sem rolagem elástica. */
+html, body { background: #06070a; overscroll-behavior: none; }
+
+/* Acentos aprovados. Um por site; nunca dois na mesma tela. */
+:root {
+  --a-warm: #ff5a5a;
+  --a-cool: #4da3ff;
+}
+
+/* App (/app, /demo): tudo dentro de .app. */
+.app {
+  --bg: #06070a;            /* fundo da página e das tiras */
+  --fg: #e5e7eb;            /* texto */
+  --card: #0a0c10;          /* painel lateral, menus, toast, paleta */
+  --muted: #11141a;         /* fundo neutro raro */
+  --mfg: #7b8494;           /* texto secundário, rótulos, cabeçalhos de tabela */
+  --line: rgba(255,255,255,0.1); /* toda borda, 1px */
+  --rail: #050608;          /* menu lateral e blocos <pre> */
+  --ok: #3ddc84; --warn: #f5c84b; --bad: #ff4d6a;
+  --soft: color-mix(in oklch, var(--a) 14%, transparent); /* item ativo, ícone de marca */
+  background: var(--bg); color: var(--fg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.app * { border-color: var(--line); }
+/* Quadrado: qualquer rounded-* (exceto rounded-full) vira 0 dentro do app. */
+.app .rounded-lg, .app .rounded-md, .app .rounded-xl, .app .rounded-sm { border-radius: 0; }
+/* Só títulos em sans; o resto é mono. */
+.app h1, .app h3 { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, sans-serif; }
+.app .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+/* Único hover: clareia 5%. */
+.app .hov:hover { background: rgba(255,255,255,0.05); }
+
+/* Movimento: só estes dois, curtos. */
+@keyframes slidein { from { transform: translateX(24px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes fadein { from { opacity: 0; transform: translateY(-4px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .app * { animation: none !important; transition: none !important; } }
