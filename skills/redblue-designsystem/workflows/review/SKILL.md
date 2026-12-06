@@ -26,7 +26,7 @@ Conferir uma página (landing ou app) contra as regras deste design system e pro
 3. Confira as regras 1 a 12 do [SKILL.md](../../SKILL.md#regras-testáveis) no print e no código:
    - `grep -nE "rounded-(lg|xl|2xl)|shadow-(sm|md|lg)" src/app` só pode achar camadas (Sheet, Toast, paleta).
    - `grep -n "—" src/` vazio (sem travessão longo nos textos).
-   - cor hex fora de `mono.css`, `SEV_COLOR`, `STATUS_COLOR` e do acento = falha.
+   - cor hex fora de `mono.css`, `LEVEL_COLOR`, `STATUS_COLOR` e do acento = falha.
 4. Liste o que falha; volte ao workflow de origem; repita até passar.
 5. Entregue os prints ao dono.
 

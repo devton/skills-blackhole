@@ -19,9 +19,9 @@ Fonte da verdade: [src/mono.css](../src/mono.css). Esta página explica o uso; n
 
 Na landing (fora de `.app`) use as classes do Tailwind: texto `neutral-300` (corpo), `neutral-400/500` (secundário), `neutral-600` (rodapé, números de passo), `white` (títulos); bordas `white/10`, `white/15` no frame e no botão "Entrar".
 
-### Severidade e status
+### Nível e status
 
-Em [src/primitives.tsx](../src/primitives.tsx) (`SEV_COLOR`, `STATUS_COLOR`). Severidade: Crítica `#ff4d6a`, Alta `#ff8a3d`, Média `#f5c84b`, Baixa `#8a94a6`, Info `#5b6577`. Status verde = resolvido (`Corrigido`, `Resolvido`, `Ativo`), amarelo = em curso, laranja = aberto, cinza = novo/pausado. Novo status: acrescente no mapa, não pinte na tela.
+Em [src/primitives.tsx](../src/primitives.tsx) (`LEVEL_COLOR`, `STATUS_COLOR`). Nível: Urgente `#ff4d6a`, Alta `#ff8a3d`, Média `#f5c84b`, Baixa `#8a94a6`, Info `#5b6577`. Status verde = concluído (`Concluído`, `Resolvido`, `Ativo`, `Publicado`), amarelo = em curso, azul = em revisão, laranja = aberto, cinza = novo/pausado/rascunho, vermelho = erro. Novo status: acrescente no mapa, não pinte na tela.
 
 ## Tipo
 
@@ -32,7 +32,7 @@ Em [src/primitives.tsx](../src/primitives.tsx) (`SEV_COLOR`, `STATUS_COLOR`). Se
 
 ## Forma e espaço
 
-- Raio 0 no app. `rounded-full` só em status e pontos; `rounded-[2px]` no quadradinho de severidade.
+- Raio 0 no app. `rounded-full` só em status e pontos; `rounded-[2px]` no quadradinho de nível.
 - Alturas: botão, aba de busca, chip 32px (`h-8`); aba 28px (`h-7`); campo 36px (`h-9`); barra de topo 52px; topo do menu 48px.
 - Menu lateral 232px aberto, 56px fechado. Painel lateral 520px.
 - Padding do `main`: 12px, 16px a partir de `md`. Entre blocos de tela: `space-y-8`; grade de painéis `gap-8 lg:grid-cols-3`.

@@ -9,26 +9,25 @@ import { X } from "lucide-react";
 export const cn = (...c: (string | false | undefined | null)[]) => c.filter(Boolean).join(" ");
 
 /* ---------- cores de estado (iguais em todos os sites) ---------- */
-export type Sev = "Crítica" | "Alta" | "Média" | "Baixa" | "Info";
-export const SEV_COLOR: Record<Sev, string> = { Crítica: "#ff4d6a", Alta: "#ff8a3d", Média: "#f5c84b", Baixa: "#8a94a6", Info: "#5b6577" };
+export type Level = "Urgente" | "Alta" | "Média" | "Baixa" | "Info";
+export const LEVEL_COLOR: Record<Level, string> = { Urgente: "#ff4d6a", Alta: "#ff8a3d", Média: "#f5c84b", Baixa: "#8a94a6", Info: "#5b6577" };
 export const STATUS_COLOR: Record<string, string> = {
-  Novo: "#8a94a6", Confirmado: "#f5c84b", Comprovado: "#ff4d6a", Corrigido: "#3ddc84", "Reteste ok": "#3ddc84",
-  Aberto: "#ff8a3d", Contido: "#4da3ff", Resolvido: "#3ddc84",
-  Ativo: "#3ddc84", Aprendendo: "#f5c84b", Pausado: "#8a94a6", "Em andamento": "#f5c84b", Concluída: "#3ddc84", Publicado: "#3ddc84", Rascunho: "#8a94a6",
+  Novo: "#8a94a6", Aberto: "#ff8a3d", "Em andamento": "#f5c84b", "Em revisão": "#4da3ff", Concluído: "#3ddc84", Resolvido: "#3ddc84",
+  Ativo: "#3ddc84", Pausado: "#8a94a6", Publicado: "#3ddc84", Rascunho: "#8a94a6", Cancelado: "#5b6577", Erro: "#ff4d6a",
 };
 
 /* ---------- texto ---------- */
-/** Severidade: quadradinho de cor + nome. */
-export const SevTag = ({ s }: { s: Sev }) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><i className="size-2 rounded-[2px]" style={{ background: SEV_COLOR[s] }} />{s}</span>;
+/** Nível (prioridade): quadradinho de cor + nome. */
+export const LevelTag = ({ s }: { s: Level }) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><i className="size-2 rounded-[2px]" style={{ background: LEVEL_COLOR[s] }} />{s}</span>;
 /** Status: pílula com ponto (única forma arredondada do app). */
 export const Status = ({ s }: { s: string }) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-[11.5px]" style={{ color: STATUS_COLOR[s] ?? "var(--mfg)" }}><i className="size-1.5 rounded-full" style={{ background: STATUS_COLOR[s] ?? "var(--mfg)" }} />{s}</span>;
-/** Ids, horários, hosts, CVEs: mono 12px apagado. */
+/** Ids, horários, caminhos, versões: mono 12px apagado. */
 export const Mono = ({ children }: { children: React.ReactNode }) => <span className="mono text-[12px]" style={{ color: "var(--mfg)" }}>{children}</span>;
 /** Rótulo de seção dentro do painel lateral. */
 export const H = ({ children }: { children: React.ReactNode }) => <h4 className="mb-2 mt-5 text-[11px] font-medium uppercase tracking-wider" style={{ color: "var(--mfg)" }}>{children}</h4>;
 /** Par chave/valor em linha, com linha fina embaixo. */
 export const KV = ({ k, children }: { k: string; children: React.ReactNode }) => <div className="flex justify-between gap-4 border-b py-2 text-[13px] last:border-0"><span style={{ color: "var(--mfg)" }}>{k}</span><span className="text-right">{children}</span></div>;
-/** Evidência, regra, comando. */
+/** Código, comando, payload, log. */
 export const Pre = ({ children }: { children: string }) => <pre className="mono overflow-x-auto rounded-md border p-3 text-[12px] leading-relaxed" style={{ background: "var(--rail)" }}>{children}</pre>;
 
 /* ---------- blocos ---------- */
@@ -58,7 +57,7 @@ export function Bars({ values, labels }: { values: number[]; labels: [string, st
     <div className="mt-1.5 flex justify-between text-[11px]" style={{ color: "var(--mfg)" }}><span>{labels[0]}</span><span>{labels[1]}</span></div></>;
 }
 
-/** Barra empilhada de proporção (ex.: abertos por severidade). */
+/** Barra empilhada de proporção (ex.: abertos por nível). */
 export function Stack({ parts }: { parts: { n: number; color: string }[] }) {
   const total = Math.max(1, parts.reduce((a, p) => a + p.n, 0));
   return <div className="flex h-3 overflow-hidden rounded-sm" style={{ background: "var(--soft)" }}>{parts.map((p, i) => <div key={i} style={{ width: `${(p.n / total) * 100}%`, background: p.color }} />)}</div>;
@@ -130,7 +129,7 @@ export function Sheet({ s, close }: { s: SheetT; close: () => void }) {
   </>;
 }
 
-/** Aviso no canto inferior direito, com faixa de 3px na cor da severidade. */
+/** Aviso no canto inferior direito, com faixa de 3px na cor do nível. */
 export function Toast({ label, title, color, onOpen, onClose }: { label: string; title: string; color: string; onOpen?: () => void; onClose: () => void }) {
   return <div className="absolute bottom-4 right-4 z-30 flex w-[320px] max-w-[calc(100%-2rem)] items-start gap-3 border p-3 shadow-2xl" style={{ background: "var(--card)", animation: "fadein .25s ease-out", borderLeft: `3px solid ${color}` }}>
     <button onClick={onOpen} className="min-w-0 flex-1 cursor-pointer text-left">
