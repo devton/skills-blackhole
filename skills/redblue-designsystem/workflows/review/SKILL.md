@@ -3,10 +3,10 @@ id: redblue-designsystem.workflow.review
 # review
 
 ## Goal
-Conferir uma página (landing ou app) contra as regras do Vipnix Mono e produzir prints para o dono aprovar.
+Conferir uma página (landing ou app) contra as regras deste design system e produzir prints para o dono aprovar.
 
 ## Scope
-- Applies to: qualquer build local ou URL publicada que diz seguir o Vipnix Mono.
+- Applies to: qualquer build local ou URL publicada que diz seguir este design system.
 - Does not cover: publicar (deploy é do projeto do site, com ok do dono).
 
 ## Triggers
@@ -31,7 +31,7 @@ Conferir uma página (landing ou app) contra as regras do Vipnix Mono e produzir
 5. Entregue os prints ao dono.
 
 ## Outputs
-- Prints (pasta do projeto, ex.: `/mnt/project-files/<site>/prints/`) e lista de regras conferidas.
+- Prints (pasta do projeto, ex.: `prints/` do projeto) e lista de regras conferidas.
 
 ## Review gate
 - [ ] 12 regras conferidas, cada uma com passa/falha.

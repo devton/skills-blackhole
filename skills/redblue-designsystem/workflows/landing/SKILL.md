@@ -3,7 +3,7 @@ id: redblue-designsystem.workflow.landing
 # landing
 
 ## Goal
-Montar ou mudar a landing de um site Vipnix no visual Vipnix Mono, na ordem e com as peças de [layout.md](../../reference/layout.md).
+Montar ou mudar a landing de um site neste visual, na ordem e com as peças de [layout.md](../../reference/layout.md).
 
 ## Scope
 - Applies to: `src/pages/index.astro` (ou equivalente) do site, textos da página, `public/favicon.svg`.
@@ -11,7 +11,7 @@ Montar ou mudar a landing de um site Vipnix no visual Vipnix Mono, na ordem e co
 
 ## Triggers
 - Arquivos: `src/pages/index.astro`, `src/content.ts`.
-- Pedidos: "landing nova no estilo do red/blue", "hero", "muda o texto", "seção nova", "site irmão".
+- Pedidos: "landing nova neste estilo", "hero", "muda o texto", "seção nova", "site irmão".
 
 ## Inputs
 - Site alvo (repo ou pasta, domínio) e acento escolhido.

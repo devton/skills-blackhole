@@ -1,5 +1,5 @@
 /*
- * Vipnix Mono: exemplo mínimo de app com a casca e as peças. Dados fictícios.
+ * Exemplo mínimo de app com a casca e as peças. Dados fictícios.
  * Serve de ponto de partida (copie e troque NAV, telas e acento) e de prévia para print.
  */
 import * as React from "react";
@@ -36,7 +36,7 @@ function Visao() {
       <Panel title="Abertos por severidade"><Stack parts={sev.map(({ s, n }) => ({ n, color: SEV_COLOR[s] }))} />
         <ul className="mt-3 space-y-2 text-[13px]">{sev.map(({ s, n }) => <li key={s} className="flex justify-between"><SevTag s={s} /><span>{n}</span></li>)}</ul></Panel>
       <Panel title="Novos por rodada"><Bars values={[4, 6, 3, 5, 2, 4, 3, 1]} labels={["", "rodada 12"]} /></Panel>
-      <Panel title="Bases"><ul className="space-y-2.5 text-[13px]"><li className="flex justify-between"><span>OSV</span><Mono>há 12 s</Mono></li><li className="flex justify-between"><span>CISA KEV</span><Mono>há 3 min</Mono></li></ul></Panel>
+      <Panel title="Fontes"><ul className="space-y-2.5 text-[13px]"><li className="flex justify-between"><span>Fonte A</span><Mono>há 12 s</Mono></li><li className="flex justify-between"><span>Fonte B</span><Mono>há 3 min</Mono></li></ul></Panel>
     </div>
     <Panel title="Precisa de atenção">
       <ul className="-mx-3 border-t md:-mx-4">{ITEMS.filter((i) => ["Crítica", "Alta"].includes(i.sev)).map((i) =>
@@ -71,9 +71,9 @@ const NAV: NavGroup[] = [
 ];
 
 export default function Example({ accent = "#ff5a5a" }: { accent?: string }) {
-  return <Shell name="Vipnix Exemplo" sub="Ambiente de exemplo" accent={accent} home="aovivo" nav={NAV}
+  return <Shell name="Exemplo" sub="Ambiente de exemplo" accent={accent} home="aovivo" nav={NAV}
     mark={<svg viewBox="0 0 24 24" className="size-3.5" aria-hidden><rect x="4" y="5" width="5" height="14" fill="currentColor" opacity=".45" /><rect x="13" y="9" width="7" height="7" fill="var(--a)" /></svg>}
     screens={{ aovivo: <AoVivo />, visao: <Visao />, itens: <Lista /> }}
     right={<><Chip dot="var(--ok)">ao vivo</Chip><Chip>DADOS DE EXEMPLO</Chip></>}
-    back={{ label: "exemplo.vipnix.cloud", href: "/" }} onSearch={() => {}} />;
+    back={{ label: "exemplo.test", href: "/" }} onSearch={() => {}} />;
 }

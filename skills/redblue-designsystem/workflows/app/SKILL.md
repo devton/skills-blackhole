@@ -3,7 +3,7 @@ id: redblue-designsystem.workflow.app
 # app
 
 ## Goal
-Montar ou mudar um app/painel (casca, telas, detalhe, busca) no visual Vipnix Mono, com a navegação do red/blue.
+Montar ou mudar um app/painel (casca, telas, detalhe, busca) neste visual.
 
 ## Scope
 - Applies to: `src/app/*` e `src/pages/{app,demo}.astro` do site.
@@ -30,7 +30,7 @@ Montar ou mudar um app/painel (casca, telas, detalhe, busca) no visual Vipnix Mo
 2. Defina `NAV` (primeiro grupo sem título) e uma função por tela.
 3. Cada tela: `Kpis` → `Panel`s → "Precisa de atenção", ou `Tabs` + `Table`. Clique chama `useSheet()`.
 4. Página `app.astro`: `<App client:only="react" />`, `meta robots noindex`, `theme-color #06070a`.
-5. Se houver busca: ligue a paleta em `onSearch` (modelo: `Palette` + `search.ts` do red/blue).
+5. Se houver busca: ligue a paleta em `onSearch` (paleta com abas Buscar / Perguntar à IA, Tab alterna).
 6. `npx tsc --noEmit` e `npx astro build` sem erro.
 7. Siga para [review](../review/SKILL.md) com prints de `/app#<id>` de cada tela tocada e de um `Sheet` aberto.
 

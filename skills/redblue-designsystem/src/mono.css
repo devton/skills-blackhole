@@ -1,5 +1,5 @@
 /*
- * Vipnix Mono: tokens e escopo do design system minimalista tirado de red.vipnix.cloud e blue.vipnix.cloud.
+ * Tokens e escopo do design system minimalista.
  * Fonte da verdade dos valores. Explicação em skills/redblue-designsystem/reference/tokens.md.
  * Uso: @import "tailwindcss"; @import "./mono.css"; e defina --a (acento) no <body> ou no .app.
  */
@@ -9,8 +9,8 @@ html, body { background: #06070a; overscroll-behavior: none; }
 
 /* Acentos aprovados. Um por site; nunca dois na mesma tela. */
 :root {
-  --a-red: #ff5a5a;
-  --a-blue: #4da3ff;
+  --a-warm: #ff5a5a;
+  --a-cool: #4da3ff;
 }
 
 /* App (/app, /demo): tudo dentro de .app. */

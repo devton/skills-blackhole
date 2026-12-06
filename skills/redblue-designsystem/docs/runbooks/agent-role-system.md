@@ -1,4 +1,4 @@
-# Runbook: agent role system (Vipnix Mono)
+# Runbook: agent role system
 
 1. Leia [skills/redblue-designsystem/SKILL.md](../../SKILL.md) e classifique o pedido em [routing-matrix.md](../../reference/routing-matrix.md).
 2. Assuma o papel de [role-contracts.md](../../reference/role-contracts.md) que o workflow pede (Builder ou Maintainer).

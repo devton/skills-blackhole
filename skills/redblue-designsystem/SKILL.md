@@ -1,6 +1,6 @@
 ---
 name: redblue-designsystem
-description: Design system minimalista da Vipnix (o de red.vipnix.cloud e blue.vipnix.cloud). Use para montar, mudar ou revisar landing ou app de um site Vipnix nesse visual: preto, mono, quadrado, linhas de 1px, um acento, sem cards, detalhe sempre no painel lateral.
+description: Design system minimalista escuro para landing + app. Use para montar, mudar ou revisar landing ou app nesse visual: preto, mono, quadrado, linhas de 1px, um acento, sem cards, detalhe sempre no painel lateral.
 version: 1.0.0
 author: skills-blackhole
 license: MIT
@@ -8,7 +8,7 @@ license: MIT
 
 # redblue-designsystem
 
-Tirado em 2026-12-06 do código de red.vipnix.cloud e blue.vipnix.cloud (Workers `red` e `blue`; fonte em `/mnt/project-files/red/` e `/blue/`, mesmo código, `src/side.ts` escolhe o lado). Stack de referência: Astro 5 estático + React 19 + Tailwind 4 + lucide-react. Cópia canônica também em `devton/agentcloud` (`design-system/mono/`, nome interno Vipnix Mono). O app segue a navegação do painel do firewall (menu expansível, ⌘K, painel lateral) com o visual da prévia preta do red/blue.
+Stack de referência: Astro 5 estático + React 19 + Tailwind 4 + lucide-react. Dois sites gêmeos usam o mesmo código, só trocando o acento (um quente, um frio). O app tem menu lateral expansível, busca ⌘K e painel lateral de detalhe.
 
 ## O que vive aqui
 
@@ -43,7 +43,7 @@ Sem aliases fora desta tabela.
 ## Regras (testáveis)
 
 1. Fundo `#06070a`. Só tema escuro.
-2. Um acento por site em `--a` (red `#ff5a5a`, blue `#4da3ff`, outro site escolhe o seu). O acento aparece em: lema, `›` das listas, botão principal, item ativo do menu, aba ativa, última barra do gráfico. Em mais nada.
+2. Um acento por site em `--a` (quente `#ff5a5a`, frio `#4da3ff`, ou outro). O acento aparece em: lema, `›` das listas, botão principal, item ativo do menu, aba ativa, última barra do gráfico. Em mais nada.
 3. Texto em mono (`ui-monospace`). Sans só em `h1`, `h2` de seção e `h3` do app.
 4. Quadrado: nenhum `border-radius` no app (o `mono.css` zera `rounded-sm/md/lg/xl`). Única forma redonda: pílula de status e pontos.
 5. Linhas de 1px em `white/10` (`--line`). Grades e números separados por `gap-px` sobre fundo de linha, nunca por cards.
@@ -60,4 +60,3 @@ Sem aliases fora desta tabela.
 - [reference/tokens.md](reference/tokens.md), [reference/components.md](reference/components.md), [reference/layout.md](reference/layout.md), [reference/voice.md](reference/voice.md)
 - [reference/routing-matrix.md](reference/routing-matrix.md), [reference/role-contracts.md](reference/role-contracts.md)
 - [docs/runbooks/agent-role-system.md](docs/runbooks/agent-role-system.md)
-- Parente: o painel do firewall (`firewall/skills/vipnix-gateway/` em `devton/agentcloud`) usa a mesma navegação com outro visual (monoscope, azul-marinho).

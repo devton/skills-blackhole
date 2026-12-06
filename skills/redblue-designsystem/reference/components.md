@@ -37,12 +37,12 @@ Código em [src/primitives.tsx](../src/primitives.tsx) e [src/Shell.tsx](../src/
 
 - `Sheet` (painel lateral): título `ID · nome`, linha de `sub` com `SevTag`/`Status`/`Mono`, corpo com `H` + texto/`Pre`/`KV`, ações `Btn` no fim. Rola por dentro (`data-own-scroll`).
 - `Toast`: canto inferior direito, 320px, faixa de 3px na cor da severidade, clique abre o `Sheet`.
-- Paleta (⌘K buscar, ⌘J perguntar à IA, Tab alterna): no red/blue está em `src/app/App.tsx` (`Palette`) + `src/app/search.ts`. A casca já chama `onSearch(mode)`; ligue a sua paleta ali. Resposta da IA cita fontes `[n]` e diz que é demonstração quando for.
+- Paleta (⌘K buscar, ⌘J perguntar à IA, Tab alterna): a casca já chama `onSearch(mode)`; ligue a sua paleta ali. Resposta da IA cita fontes `[n]` e diz que é demonstração quando for.
 
 ## Casca
 
 `Shell` monta: menu lateral (grupos, item ativo em `--soft`, recolhe para 56px e lembra no `localStorage`, vira gaveta no celular), barra de topo (`grupo › Tela`, campo de busca largo com `IA` e `⌘K`, chips à direita), `main` com a tela do hash e o `Sheet`. Telas mudam por `#id` (link `href="#id"`); trocar de tela fecha o painel.
 
 - `Chip`: estado global na barra (rodada, "ao vivo" com ponto, "DADOS DE EXEMPLO").
-- Seletor de ambiente/projeto e usuário no rodapé do menu: ver `Inner` no red/blue (não estão na casca genérica).
-- App dentro de iframe na landing: repasse a roda do mouse para a página (exceto `[data-own-scroll]`) e use `overflow-hidden` no `main`; ver `Inner` no red/blue.
+- Seletor de ambiente/projeto e usuário no rodapé do menu (não estão na casca genérica).
+- App dentro de iframe na landing: repasse a roda do mouse para a página (exceto `[data-own-scroll]`) e use `overflow-hidden` no `main`.

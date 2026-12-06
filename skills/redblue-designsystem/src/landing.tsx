@@ -1,5 +1,5 @@
 /*
- * Vipnix Mono: peças da landing, tiradas de red/blue.vipnix.cloud (src/pages/index.astro).
+ * Peças da landing.
  * Componentes estáticos: no Astro use sem client:* (viram HTML puro). O <body> leva class "font-mono" e style "--a:<acento>".
  * Ordem e regras: skills/redblue-designsystem/reference/layout.md.
  */

@@ -1,5 +1,5 @@
 /*
- * Vipnix Mono: peças do app (/app, /demo), tiradas de red/blue.vipnix.cloud (src/app/App.tsx).
+ * Peças do app (/app, /demo).
  * React 19 + Tailwind 4 + lucide-react. Precisa de mono.css carregado e de um ancestral com class "app" e --a definido.
  * Regras de uso: skills/redblue-designsystem/reference/components.md.
  */
@@ -8,7 +8,7 @@ import { X } from "lucide-react";
 
 export const cn = (...c: (string | false | undefined | null)[]) => c.filter(Boolean).join(" ");
 
-/* ---------- cores de estado (iguais no red e no blue) ---------- */
+/* ---------- cores de estado (iguais em todos os sites) ---------- */
 export type Sev = "Crítica" | "Alta" | "Média" | "Baixa" | "Info";
 export const SEV_COLOR: Record<Sev, string> = { Crítica: "#ff4d6a", Alta: "#ff8a3d", Média: "#f5c84b", Baixa: "#8a94a6", Info: "#5b6577" };
 export const STATUS_COLOR: Record<string, string> = {

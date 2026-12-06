@@ -23,11 +23,11 @@ Criar ou mudar uma peça ou token do design system em `src/` mantendo as referê
 - Comentário de uma linha no topo de cada peça dizendo quando usar.
 
 ## Procedure
-1. Ache a peça no site de origem (red/blue: `/mnt/project-files/red/src/app/App.tsx`).
+1. Ache a peça no site onde ela já existe.
 2. Edite `src/primitives.tsx`, `src/Shell.tsx`, `src/landing.tsx` ou `src/mono.css`.
 3. Use a peça em `src/Example.tsx` se for do app.
 4. Atualize a tabela/linha em `tokens.md`, `components.md` ou `layout.md`.
-5. Build de checagem: copie `src/` para um projeto Astro de teste (ex.: cópia do red em `/tmp`) e rode `npx astro build`.
+5. Build de checagem: copie `src/` para um projeto Astro de teste (em `/tmp`) e rode `npx astro build`.
 6. Siga para [review](../review/SKILL.md) com print do `Example`.
 
 ## Outputs

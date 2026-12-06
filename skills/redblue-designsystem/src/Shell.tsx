@@ -1,6 +1,5 @@
 /*
- * Vipnix Mono: casca do app (menu lateral expansível, barra de topo com busca, main, painel lateral).
- * Tirada de red/blue.vipnix.cloud (Inner em src/app/App.tsx), sem os dados de segurança.
+ * Casca do app (menu lateral expansível, barra de topo com busca, main, painel lateral).
  * Telas por hash (/app#<id>). Detalhes: chame useSheet()(sheet). Regras: reference/components.md.
  */
 import * as React from "react";
@@ -16,7 +15,7 @@ const SheetCtx = React.createContext<(s: SheetT) => void>(() => {});
 export const useSheet = () => React.useContext(SheetCtx);
 
 export function Shell({ name, sub, mark, accent, nav, screens, home, right, back, storageKey, onSearch }: {
-  name: string;                      // "Vipnix Red"
+  name: string;                      // "Produto"
   sub?: string;                      // ambiente/projeto atual
   mark: React.ReactNode;             // svg 14px; usa currentColor + var(--a)
   accent: string;                    // valor de --a

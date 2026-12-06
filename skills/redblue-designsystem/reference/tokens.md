@@ -13,7 +13,7 @@ Fonte da verdade: [src/mono.css](../src/mono.css). Esta página explica o uso; n
 | `--muted` | `#11141a` | fundo neutro raro |
 | `--mfg` | `#7b8494` | texto secundário, rótulos, cabeçalho de tabela, ids |
 | `--line` | `rgba(255,255,255,.1)` | toda borda (o `.app *` já aplica) |
-| `--a` | por site | acento; red `#ff5a5a`, blue `#4da3ff` |
+| `--a` | por site | acento; quente `#ff5a5a`, frio `#4da3ff` |
 | `--soft` | `--a` a 14% | fundo do item ativo e do ícone da marca |
 | `--ok` / `--warn` / `--bad` | `#3ddc84` / `#f5c84b` / `#ff4d6a` | estado do sistema (ponto "ao vivo", rodando, erro) |
 

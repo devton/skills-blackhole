@@ -7,8 +7,8 @@ Peças em [src/landing.tsx](../src/landing.tsx).
 1. `<body class="min-h-dvh text-neutral-300 antialiased font-mono" style="--a:<acento>">`.
 2. `HeroBackdrop`: a animação do produto (canvas) apagada a 22%, sem texto, some para baixo. Opcional.
 3. `<main class="relative mx-auto max-w-6xl px-6 pt-10 lg:pt-14">` com:
-   - `TopBar`: `MARCA / TIME` em caps espaçado; à direita o site irmão (`lado azul →`) e "Entrar".
-   - `Hero`: lema (3 verbos com `·`), h1 curto, uma frase, tags `›`, UM botão no acento ("Falar com a Vipnix"), link secundário e nota pequena.
+   - `TopBar`: `MARCA / TIME` em caps espaçado; à direita o site irmão (`site irmão →`) e "Entrar".
+   - `Hero`: lema (3 verbos com `·`), h1 curto, uma frase, tags `›`, UM botão no acento ("Falar com a gente"), link secundário e nota pequena.
    - `AppFrame`: o app real (`/demo#visao`) num iframe com barra de janela, sobe com parallax (`APP_FRAME_SCRIPT`).
 4. Segundo `<main class="mx-auto max-w-6xl px-6 pb-10 lg:pb-14">` com:
    - `Steps`: a oferta em 4 passos + linha "↺ e recomeça".
