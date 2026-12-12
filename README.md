@@ -29,6 +29,7 @@ skills-blackhole/
 - **Sim Studio AI** (`skills/sim-ai/`) — Open-source agent workflow platform with visual canvas editor (ReactFlow). Orchestrator skill routing to 7 sub-skill workflows: block system, toolbar, subblock system, block node canvas, canvas editor, knowledge/RAG, MCP integration. v0.6.84.
 - **Container hardening** (`skills/devops/container-hardening/`) — Harden Docker / docker-compose services (also on Dokploy): capabilities, namespaces, seccomp, read-only rootfs, limits, docker.sock and userns-remap. Orchestrator routing to 7 workflows, each closed by an audit gate (`scripts/hardening-audit.sh`).
 - **Red/Blue design system** (`skills/redblue-designsystem/`) — Minimalist dark design system for a landing + app: black, mono, square, 1px lines, one accent, no cards, details always in the right side panel. Tokens (`src/mono.css`), React + Tailwind 4 pieces (app shell, tables, sheet, landing), 12 testable rules, workflows landing/app/component/review.
+- **Edge MCP platform** (`skills/devops/edge-mcp-platform/`) — Multi-tenant platform on Cloudflare where people and agents act through one policy-gated MCP server: Worker + OAuth 2.1 MCP, Durable Objects (alarms, WebSockets, SQLite), Open Policy Agent compiled to Wasm (users and agents as subjects), per-tenant sealed vault, Worker-generated SSH keys with an outbound runner, Astro + React + Zustand, and go-to-market with sales-machine-scaffold. Orchestrator routing to 7 workflows, tested reference code.
 
 ## Adding a new skill
 
