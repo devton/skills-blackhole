@@ -1,0 +1,27 @@
+---
+// The docs' page, the same for every topic and language: <Docs /> reads both from the address.
+// Copy to src/layouts/DocsPage.astro. Set PRODUCT, HOME and DEMO; add the analytics script if the site has one.
+import { Docs } from "../components/Docs";
+import "../styles/docs.css";
+const PRODUCT = "<Product>";
+const { lang = "en", title } = Astro.props as { lang?: string; title?: string };
+const DESCRIPTION: Record<string, string> = {
+  en: `How ${PRODUCT} works, step by step, with the real screens.`,
+  pt: `Como o ${PRODUCT} funciona, passo a passo, com as telas de verdade.`,
+};
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script is:inline>try{var t=localStorage.getItem("docs.theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>{title ? `${title} · ` : ""}Docs · {PRODUCT}</title>
+<meta name="description" content={DESCRIPTION[lang] ?? DESCRIPTION.en}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<Docs client:only="react" product={PRODUCT} home="/" demo="/demo" />
+</body>
+</html>
