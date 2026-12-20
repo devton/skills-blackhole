@@ -1,0 +1,10 @@
+---
+// src/pages/docs/[topic].astro (primary language). For another language: src/pages/<lang>/docs/[topic].astro, with
+// lang="<lang>" and title from that language. Old addresses (DOC_ALIASES) are pages too, so they never break.
+import DocsPage from "../../layouts/DocsPage.astro";
+import { DOCS, DOC_ALIASES, docOf } from "../../data/docs";
+export function getStaticPaths() {
+  return [...DOCS.map((d) => d.slug), ...Object.keys(DOC_ALIASES)].map((topic) => ({ params: { topic }, props: { title: docOf(topic)!.title.en } }));
+}
+---
+<DocsPage lang="en" title={Astro.props.title} />

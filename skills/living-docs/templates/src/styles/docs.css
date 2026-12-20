@@ -1,0 +1,95 @@
+/* living-docs tokens (reference/design-system.md). Light by default, dark by system preference or by
+   <html data-theme="dark">. One accent. Swap the --d-* values for the product's own; keep the names. */
+@import "tailwindcss";
+
+:root {
+  --d-bg: #f6f7f9;          /* page behind panels, stage backdrop (muted) */
+  --d-panel: #ffffff;       /* header, nav, text column, windows */
+  --d-fg: #14171f;
+  --d-muted: #6b7280;       /* lead, step text, mono labels */
+  --d-line: #d9dde4;        /* every 1px line */
+  --d-accent: #2f5fe0;      /* concept line, active nav, dots, primary button */
+  --d-accent-soft: #e8eefc; /* active nav background, active chip */
+  --d-accent-line: #a9bdf3; /* hover outline of cards */
+  --d-run: #1aa86b;         /* status dots, only if the product has states */
+  --d-wait: #e0a100;
+  --d-off: #b4bac4;
+  --d-shadow: 0 24px 60px -18px rgb(0 0 0 / 0.35); /* the window on the stage, the only big shadow */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --d-bg: #0e1015; --d-panel: #151821; --d-fg: #e8eaf0; --d-muted: #9097a5; --d-line: #2c313d;
+    --d-accent: #7f9dff; --d-accent-soft: #1c2540; --d-accent-line: #3d5296;
+    --d-run: #3cc98a; --d-wait: #f0b929; --d-off: #596070; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --d-bg: #0e1015; --d-panel: #151821; --d-fg: #e8eaf0; --d-muted: #9097a5; --d-line: #2c313d;
+  --d-accent: #7f9dff; --d-accent-soft: #1c2540; --d-accent-line: #3d5296;
+  --d-run: #3cc98a; --d-wait: #f0b929; --d-off: #596070; color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-background: var(--d-panel);
+  --color-foreground: var(--d-fg);
+  --color-muted: var(--d-bg);
+  --color-muted-foreground: var(--d-muted);
+  --color-border: var(--d-line);
+  --color-primary: var(--d-accent);
+  --color-accent-soft: var(--d-accent-soft);
+  --color-accent-line: var(--d-accent-line);
+  --color-run: var(--d-run);
+  --color-wait: var(--d-wait);
+  --color-off: var(--d-off);
+}
+
+@layer base {
+  * { border-color: var(--d-line); }
+  html, body { margin: 0; }
+  body { background: var(--d-panel); color: var(--d-fg); font-family: var(--font-sans); font-size: 14px; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border-width: 0; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  a { color: var(--d-accent); }
+}
+
+@layer components {
+  /* a topic on the index, the next topic at the end: soft card, a thin accent edge on the left */
+  .docs-card {
+    display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 16px;
+    text-align: left; white-space: normal; cursor: pointer; border-radius: 4px; background: var(--d-panel);
+    border-left: 2px solid var(--d-accent);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.07), 0 0 0 1px color-mix(in srgb, var(--d-line) 75%, transparent);
+    transition: box-shadow 0.15s;
+  }
+  .docs-card:hover { box-shadow: 0 2px 8px rgb(0 0 0 / 0.1), 0 0 0 1px var(--d-accent-line); }
+  /* header chips: "docs", "See the demo" */
+  .docs-chip {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border: 1px solid var(--d-line); border-radius: 999px;
+    padding: 2px 10px; font-family: var(--font-mono); font-size: 11.5px; color: var(--d-muted); text-decoration: none;
+  }
+  .docs-chip:hover { color: var(--d-fg); }
+  /* "soon": dashed, mono, quiet */
+  .docs-pill {
+    display: inline-block; border: 1px dashed var(--d-line); border-radius: 999px; padding: 1px 6px;
+    font-family: var(--font-mono); font-size: 10px; font-weight: 400; color: var(--d-muted);
+  }
+  .docs-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 6px; cursor: pointer; }
+  .docs-icon:hover:not(:disabled) { background: var(--d-bg); }
+  .docs-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500; }
+  .docs-primary { background: var(--d-accent); color: #fff; }
+  .docs-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--d-accent) 88%, black); }
+  /* the window on the stage: the one floating layer with a big shadow */
+  .docs-win {
+    position: absolute; inset: 8px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--d-line);
+    border-radius: 12px; background: var(--d-panel); box-shadow: var(--d-shadow);
+  }
+  @media (min-width: 640px) { .docs-win { inset: 16px; } }
+  .docs-fade { animation: docs-fade 0.5s ease both; }
+}
+@keyframes docs-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .docs-fade { animation: none; }
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

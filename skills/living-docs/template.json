@@ -1,0 +1,13 @@
+{
+  "name": "living-docs",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "routing": "router-only",
+  "commands": [
+    { "name": "setup", "description": "Put the docs pattern into a project: data, reader, stages, pages, tokens, guard test, per-PR rule", "skill": "workflows/setup/SKILL.md" },
+    { "name": "topic", "description": "Write or rewrite a topic and its steps, in both languages", "skill": "workflows/topic/SKILL.md" },
+    { "name": "stage", "description": "Add a stage that draws a real screen of the product on demo data", "skill": "workflows/stage/SKILL.md" },
+    { "name": "update", "description": "Bring the docs in step with a pull request (soon, What's new, merge, close)", "skill": "workflows/update/SKILL.md" },
+    { "name": "review", "description": "Check the docs against the rules, with prints of desktop and phone in both languages", "skill": "workflows/review/SKILL.md" }
+  ]
+}
